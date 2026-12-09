@@ -1,10 +1,13 @@
 import { getCollection } from "astro:content";
+import { blogEnabled } from "../data/site";
 
 export async function GET() {
   const [projects, research, blog] = await Promise.all([
     getCollection("projects"),
     getCollection("research"),
-    getCollection("blog"),
+    // Blog entries are excluded while the section is hidden, so the index
+    // never surfaces links to pages that are not built.
+    blogEnabled ? getCollection("blog") : Promise.resolve([]),
   ]);
 
   const index = [

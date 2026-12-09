@@ -1,8 +1,11 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
+import { blogEnabled } from "../data/site";
 
 export async function GET(context: { site: string }) {
-  const posts = await getCollection("blog");
+  // No feed items while the blog is hidden — avoids publishing links to
+  // pages that are not built.
+  const posts = blogEnabled ? await getCollection("blog") : [];
   posts.sort((a, b) => b.data.date.localeCompare(a.data.date));
 
   return rss({

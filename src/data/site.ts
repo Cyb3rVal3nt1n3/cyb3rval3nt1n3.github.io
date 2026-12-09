@@ -1,3 +1,12 @@
+/**
+ * Blog visibility switch.
+ *
+ * The blog section is live as a "coming soon" placeholder while posts are
+ * being written. Toggle this to `false` to hide the section entirely again
+ * (nav link, homepage block, search index and feed all follow it).
+ */
+export const blogEnabled = true;
+
 export interface ExperienceEntry {
   period: string;
   role: string;

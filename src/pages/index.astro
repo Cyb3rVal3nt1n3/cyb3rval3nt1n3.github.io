@@ -5,7 +5,7 @@ import ExpertiseGrid from "../components/ExpertiseGrid.astro";
 import ResearchHighlights from "../components/ResearchHighlights.astro";
 import LatestArticles from "../components/LatestArticles.astro";
 import ContactCTA from "../components/ContactCTA.astro";
-import { expertise } from "../data/site";
+import { expertise, blogEnabled } from "../data/site";
 ---
 
 <Base title="Home">
@@ -48,9 +48,9 @@ import { expertise } from "../data/site";
               <span class="font-mono text-xs text-accent/70">$</span>
               ./explore_projects
             </a>
-            <a href="/blog" class="btn-ghost">
+            <a href="/research" class="btn-ghost">
               <span class="font-mono text-xs text-zinc-600">$</span>
-              ./read_blog
+              ./read_research
             </a>
           </div>
         </div>
@@ -61,7 +61,7 @@ import { expertise } from "../data/site";
   <FeaturedProjects />
   <ExpertiseGrid entries={expertise} />
   <ResearchHighlights />
-  <LatestArticles />
+  {blogEnabled && <LatestArticles />}
   <ContactCTA />
 </Base>
 
