@@ -1,45 +1,107 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Section from "../../components/Section.astro";
-import Reveal from "../../components/Reveal.astro";
 import Badge from "../../components/Badge.astro";
-import { getCollection } from "astro:content";
+import Reveal from "../../components/Reveal.astro";
+import Button from "../../components/Button.astro";
 
-const entries = await getCollection("research");
-entries.sort((a, b) => b.data.date.localeCompare(a.data.date));
+const upcoming = [
+  {
+    title: "Threat Actor Profiles",
+    description:
+      "Long-form tracking of APT groups: tooling, infrastructure, targeting patterns, and TTP mapping against ATT&CK.",
+  },
+  {
+    title: "Vulnerability Research",
+    description:
+      "CVE analysis with root cause, exploitation chains, and the detection opportunities each one creates.",
+  },
+  {
+    title: "Malware Analysis",
+    description:
+      "Static and dynamic breakdowns — loaders, payload deobfuscation, persistence, and C2 infrastructure mapping.",
+  },
+];
 ---
 
-<Base title="Research">
-  <Section class="pt-32 sm:pt-40" title="Research" subtitle="Deep-dive technical writeups on threat actors, vulnerabilities, and security techniques.">
-    <div class="mx-auto max-w-6xl space-y-6">
-      {entries.map((entry, i) => (
-        <Reveal delay={i * 100}>
-          <a href={`/research/${entry.slug}`} class="terminal-card group block">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex-1">
-                <h3 class="font-heading text-xl font-semibold text-white group-hover:text-accent transition-colors">
-                  {entry.data.title}
-                </h3>
-                <p class="mt-2 text-lg leading-relaxed text-zinc-400">
-                  {entry.data.summary}
-                </p>
-                {entry.data.tags && (
-                  <div class="mt-3 flex flex-wrap gap-2">
-                    {entry.data.tags.map((tag) => (
-                      <Badge>{tag}</Badge>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <Badge variant="accent">{entry.data.date}</Badge>
-            </div>
-          </a>
+<Base
+  title="Research"
+  description="The cyb3rval3nt1n3 research section is being rebuilt. Long-form writeups on threat actors, vulnerabilities, and malware are coming soon."
+>
+  <section class="pt-32 sm:pt-40">
+    <div class="container-main">
+      <div class="mx-auto max-w-3xl text-center">
+        <Reveal>
+          <Badge variant="accent">
+            <span class="status-dot online mr-2" />
+            IN PROGRESS
+          </Badge>
         </Reveal>
-      ))}
-    </div>
 
-    {entries.length === 0 && (
-      <p class="text-center text-zinc-500">No research yet.</p>
-    )}
-  </Section>
+        <Reveal delay={100}>
+          <h1 class="mt-6 font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Research is <span class="gradient-text">coming soon</span>
+          </h1>
+        </Reveal>
+
+        <Reveal delay={200}>
+          <p class="mt-5 text-xl leading-relaxed text-zinc-400">
+            I'm reworking this section into deeper, evidence-backed analysis —
+            fewer summaries, more primary detail. The first writeups are in
+            progress.
+          </p>
+        </Reveal>
+
+        <Reveal delay={300}>
+          <div class="terminal-line mt-8 inline-flex items-center gap-2 rounded-lg border border-border bg-card/60 px-4 py-2">
+            <span class="text-accent">$</span>
+            <span class="text-zinc-500">ls</span>
+            <span class="text-zinc-300">-la /research</span>
+            <span class="animate-blink text-accent">▊</span>
+          </div>
+        </Reveal>
+      </div>
+
+      <div class="mx-auto mt-20 max-w-5xl">
+        <Reveal>
+          <h2 class="text-center font-heading text-2xl font-semibold tracking-tight text-white">
+            What's in the pipeline
+          </h2>
+        </Reveal>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+          {upcoming.map((item, i) => (
+            <Reveal delay={i * 100}>
+              <div class="terminal-card h-full">
+                <h3 class="font-heading text-lg font-semibold text-white">
+                  {item.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+                  {item.description}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      <Reveal delay={200}>
+        <div class="mx-auto mt-16 max-w-3xl rounded-xl border border-border bg-card/40 p-6 text-center">
+          <p class="text-zinc-400">
+            Project writeups are already published — architecture, implementation
+            notes, and MITRE ATT&CK mapping for each build.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <Button href="/projects">
+              <span class="font-mono text-xs text-white/70">$</span>
+              ./view_projects
+            </Button>
+            <Button href="/contact" variant="ghost">
+              <span class="font-mono text-xs text-zinc-600">$</span>
+              ./get_in_touch
+            </Button>
+          </div>
+        </div>
+      </Reveal>
+    </div>
+  </section>
 </Base>
