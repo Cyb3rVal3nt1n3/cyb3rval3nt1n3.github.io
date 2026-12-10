@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposed homepage — cyb3rval3nt1n3</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{
+    --bg:#09090B; --card:#141420; --card2:#1A1A2E; --border:#2D2D5E;
+    --accent:#A855F7; --accent2:#C084FC; --text:#FAFAFA; --muted:#A1A1AA; --dim:#71717A;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    --sans:"Inter",-apple-system,"Segoe UI",sans-serif;
+    --head:"Space Grotesk","Inter",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;font-size:15px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{font-family:var(--mono);font-size:13px;color:var(--dim)}
+  .brand b{color:var(--accent)}
+  nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+  nav a:hover{color:var(--accent)}
+  @media(max-width:760px){nav ul{display:none}}
+  section{padding:64px 0;border-bottom:1px solid rgba(45,45,94,.5)}
+  .label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h1{font-family:var(--head);font-size:52px;line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;max-width:16ch}
+  h1 span{background:linear-gradient(90deg,#C084FC,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-family:var(--head);font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+  h3{font-family:var(--head);font-size:17px;margin:0 0 6px}
+  p{margin:0 0 12px}
+  .lead{color:var(--muted);font-size:17px;max-width:60ch}
+  .mono{font-family:var(--mono)}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;
+    border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08);color:#6EE7B7;border-radius:999px;padding:3px 10px}
+  .dot{width:6px;height:6px;border-radius:50%;background:#34D399;box-shadow:0 0 8px #34D399}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{font-family:var(--mono);font-size:12.5px;padding:10px 16px;border-radius:8px;border:1px solid var(--border);color:#E4E4E7;background:var(--card)}
+  .btn.primary{border-color:rgba(168,85,247,.5);background:rgba(168,85,247,.14);color:#F3E8FF}
+  .btn:hover{border-color:var(--accent);color:#fff}
+  .btn i{color:var(--accent);font-style:normal;margin-right:6px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;transition:.18s}
+  .card:hover{border-color:rgba(168,85,247,.55);transform:translateY(-2px)}
+  .shot{background:#0B0B10;border:1px solid rgba(45,45,94,.9);border-radius:8px;overflow:hidden;margin-bottom:14px}
+  .shot .bar{display:flex;gap:5px;padding:7px 9px;border-bottom:1px solid rgba(45,45,94,.7);background:#101018}
+  .shot .bar span{width:7px;height:7px;border-radius:50%;background:#3F3F46}
+  .shot pre{margin:0;padding:10px 12px;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:#A1A1AA;white-space:pre;overflow:hidden}
+  .shot pre b{color:#C084FC;font-weight:500}
+  .shot pre em{color:#6EE7B7;font-style:normal}
+  .metric{font-family:var(--mono);font-size:11px;color:#6EE7B7;margin-top:2px}
+  .stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-family:var(--mono);font-size:10.5px;color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:2px 8px}
+  .start{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.start{grid-template-columns:1fr}}
+  .start a{display:block;background:linear-gradient(180deg,rgba(168,85,247,.08),transparent);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .start a:hover{border-color:var(--accent)}
+  .n{font-family:var(--mono);font-size:11px;color:var(--accent)}
+  .row{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid rgba(45,45,94,.45)}
+  .row:last-child{border-bottom:none}
+  .when{font-family:var(--mono);font-size:11.5px;color:var(--dim);min-width:110px;padding-top:3px}
+  .who{font-size:14.5px;color:var(--muted)}
+  .who b{color:var(--text);font-weight:600}
+  .chip{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--dim);border:1px solid var(--border);border-radius:6px;padding:2px 7px;margin:2px 4px 2px 0}
+  .xl{list-style:none;margin:0;padding:0}
+  .xl li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid rgba(45,45,94,.45);align-items:baseline}
+  .xl li:last-child{border-bottom:none}
+  .xl .yr{font-family:var(--mono);font-size:11.5px;color:var(--dim);min-width:44px}
+  .xl .t{flex:1;color:#E4E4E7}
+  .xl .t:hover{color:var(--accent)}
+  .xl .kind{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+  .cta{background:linear-gradient(135deg,rgba(168,85,247,.12),rgba(168,85,247,.03));border:1px solid rgba(168,85,247,.35);border-radius:14px;padding:28px}
+  .cta h2{margin-bottom:8px}
+  .mail{font-family:var(--mono);font-size:15px;color:var(--accent2)}
+  footer{padding:26px 0 50px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .note{font-family:var(--mono);font-size:11px;color:var(--dim);border:1px dashed var(--border);border-radius:8px;padding:8px 12px;display:inline-block;margin-bottom:18px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><b>$</b> ./cyb3rval3nt1n3.sh</div>
+    <ul>
+      <li><a href="#work">work</a></li>
+      <li><a href="#start">start here</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#writing">writing</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 01 HERO -->
+<header class="wrap" style="padding:72px 24px 56px">
+  <div class="note">recommendation mockup — not the live site</div>
+  <div class="label">Threat hunting · Detection engineering</div>
+  <h1>I find attackers in <span>Windows telemetry</span> and prove the detections fire.</h1>
+  <p class="lead">
+    Nine years across SOC operations, threat intelligence, and red team — now building
+    detection content and the tooling around it. I write the query, test it against real
+    adversary behaviour, and document where it fails.
+  </p>
+  <div style="margin-top:18px"><span class="pill"><span class="dot"></span> OPEN TO DETECTION ENGINEERING ROLES</span></div>
+  <div class="btns">
+    <a class="btn primary" href="#work"><i>$</i>./read_the_work</a>
+    <a class="btn" href="#"><i>$</i>./resume.pdf</a>
+    <a class="btn" href="#contact"><i>$</i>./get_in_touch</a>
+  </div>
+</header>
+
+<!-- 02 SELECTED WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="label">02 · Selected work</div>
+    <h2>Three things worth opening</h2>
+    <p class="lead" style="margin-bottom:22px">Each with the artefact, the outcome, and what I'd do differently.</p>
+
+    <div class="grid3">
+      <a class="card" href="#">
+        <div class="shot">
+          <div class="bar"><span></span><span></span><span></span></div>
+<pre><b>$</b> crimsonveil scan 10.5.10.0/24 -sV
+<em>[+] 14 hosts · 63 services</em>
+<em>[+] 7 CVEs matched (KEV: 2)</em>
+<b>$</b> crimsonveil analyze-log auth.log
+<em>[!] 412 failed logins · 3 spray srcs</em></pre>
+        </div>
+        <h3>CrimsonVeil</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0">Blue-team ops library: nmap wrapper, log/IOC analysis, FastAPI surface.</p>
+        <div class="metric">▲ 63 services triaged in 4 min vs 40 min manual</div>
+        <div class="stack"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">T1046</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="shot">
+          <div class="bar"><span></span><span></span><span></span></div>
+<pre><b>#</b> hunt: kerberoastable SPNs
+index=wineventlog EventCode=4769
+  | where TicketEncryptionType=0x17
+<em>→ 3 hits across 2 hosts</em>
+<em>→ 1 service account: svc_backup</em>
+<b>#</b> coverage: 4/11 TTPs tested</pre>
+        </div>
+        <h3>AD Hunt Pack</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0">Kerberoast, ACL abuse, and DCSync hunts with ATT&CK coverage mapping.</p>
+        <div class="metric">▲ 2 valid findings on a lab estate in first run</div>
+        <div class="stack"><span class="tag">Sigma</span><span class="tag">Splunk</span><span class="tag">T1558.003</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="shot">
+          <div class="bar"><span></span><span></span><span></span></div>
+<pre><b>//</b> gogs 0.13.3 — symlink traversal
+GET /api/v1/repos/x/raw/../../etc
+<em>200 OK · 19 bytes leaked</em>
+<em>→ arbitrary file read as git user</em>
+<b>fix:</b> resolve path post-symlink, chroot</pre>
+        </div>
+        <h3>CVE-2025-8110</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0">Reproduced, root-caused, and wrote the remediation guidance.</p>
+        <div class="metric">▲ disclosed with vendor · patched in 0.13.4</div>
+        <div class="stack"><span class="tag">Research</span><span class="tag">Go</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 START HERE -->
+<section id="start">
+  <div class="wrap">
+    <div class="label">03 · Start here</div>
+    <h2>If you read three things</h2>
+    <div class="start" style="margin-top:18px">
+      <a href="#"><div class="n">01</div><h3 style="margin-top:8px">Why my detections have a false-positive budget</h3><p style="font-size:13px;color:var(--muted);margin:0">How I decide what ships — and what I refuse to alert on.</p></a>
+      <a href="#"><div class="n">02</div><h3 style="margin-top:8px">Kerberoasting, from the log's point of view</h3><p style="font-size:13px;color:var(--muted);margin:0">The 4769 fields that matter and the ones that mislead you.</p></a>
+      <a href="#"><div class="n">03</div><h3 style="margin-top:8px">An assessment I can show you</h3><p style="font-size:13px;color:var(--muted);margin:0">Sanitized engagement: scope, findings, fix order, what I missed.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="label">04 · Experience</div>
+    <h2>Achievements, not job descriptions</h2>
+    <div style="margin-top:12px">
+      <div class="row">
+        <div class="when">2024 — now</div>
+        <div class="who"><b>Detection Engineer</b> · CyberValentine<br>
+          Shipped 40+ Sigma rules across 500 endpoints; cut mean detection time 60% by rebuilding the triage pipeline.
+          <div><span class="chip">Sigma</span><span class="chip">KQL</span><span class="chip">Python</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2023 — 2024</div>
+        <div class="who"><b>Security Researcher</b> · Red Team Ops<br>
+          Built AD attack chains (Kerberoast, ACL abuse, DCSync) and validated 12 privesc paths; 2 CVEs disclosed.
+          <div><span class="chip">Impacket</span><span class="chip">BloodHound</span><span class="chip">CVE</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2022 — 2023</div>
+        <div class="who"><b>Threat Intelligence Analyst</b> · SOC Operations<br>
+          Profiled APT-K-47; produced the TTP map and YARA set used in triage across the estate.
+          <div><span class="chip">YARA</span><span class="chip">MITRE ATT&CK</span><span class="chip">OSINT</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 EXPERTISE -->
+<section>
+  <div class="wrap">
+    <div class="label">05 · Expertise</div>
+    <h2>What I actually do</h2>
+    <p class="lead" style="margin-bottom:18px">Seven domains, each backed by an artefact.</p>
+    <div class="grid2">
+      <div class="card"><h3>Threat Hunting</h3><p style="font-size:13px;color:var(--muted);margin:0">Hypothesis-driven hunts across endpoint, network, and cloud telemetry. <span style="color:var(--accent)">→ 4 published hunts</span></p></div>
+      <div class="card"><h3>Detection Engineering</h3><p style="font-size:13px;color:var(--muted);margin:0">Sigma, YARA, KQL, SPL with a documented FP budget. <span style="color:var(--accent)">→ 40+ rules</span></p></div>
+      <div class="card"><h3>Threat Intelligence</h3><p style="font-size:13px;color:var(--muted);margin:0">APT tracking, IOC enrichment, ATT&CK mapping. <span style="color:var(--accent)">→ APT-K-47 profile</span></p></div>
+      <div class="card"><h3>Penetration Testing</h3><p style="font-size:13px;color:var(--muted);margin:0">Authorized AD and web assessments. <span style="color:var(--accent)">→ 2 CVEs</span></p></div>
+      <div class="card"><h3>Cloud Security</h3><p style="font-size:13px;color:var(--muted);margin:0">IAM hardening, CloudTrail analysis, S3 policy review. <span style="color:var(--accent)">→ assessment writeup</span></p></div>
+      <div class="card"><h3>Automation</h3><p style="font-size:13px;color:var(--muted);margin:0">IR enrichment and triage pipelines in Python. <span style="color:var(--accent)">→ CrimsonVeil</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 WRITING -->
+<section id="writing">
+  <div class="wrap">
+    <div class="label">06 · Writing</div>
+    <h2>Notes from the work</h2>
+    <ul class="xl" style="margin-top:14px">
+      <li><span class="yr">2026</span><a class="t" href="#">Why my detections have a false-positive budget</a><span class="kind">detection</span></li>
+      <li><span class="yr">2026</span><a class="t" href="#">Kerberoasting, from the log's point of view</a><span class="kind">hunting</span></li>
+      <li><span class="yr">2025</span><a class="t" href="#">CVE-2025-8110: Gogs symlink traversal</a><span class="kind">research</span></li>
+      <li><span class="yr">2025</span><a class="t" href="#">Building a blue-team library from scratch</a><span class="kind">engineering</span></li>
+    </ul>
+    <p style="font-size:12.5px;color:var(--dim);margin-top:14px">RSS available · updated 09 Dec 2026</p>
+  </div>
+</section>
+
+<!-- 07 CONTACT -->
+<section id="contact" style="border-bottom:none">
+  <div class="wrap">
+    <div class="cta">
+      <div class="label">07 · Contact</div>
+      <h2>Open to detection engineering and threat hunting roles</h2>
+      <p class="lead">Happy to walk through any of the work above, or talk through a detection problem you're stuck on.</p>
+      <p class="mail">june [at] example.com</p>
+      <div class="btns">
+        <a class="btn primary" href="#"><i>$</i>./email_me</a>
+        <a class="btn" href="#"><i>$</i>./resume.pdf</a>
+        <a class="btn" href="#"><i>$</i>./github</a>
+        <a class="btn" href="#"><i>$</i>./linkedin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 cyb3rval3nt1n3 · built with Astro · last deployed 09 Dec 2026</span>
+    <span>review mockup · not the live site</span>
+  </div>
+</footer>
+
+</body>
+</html>
