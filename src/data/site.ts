@@ -12,11 +12,24 @@ export interface ExperienceEntry {
   role: string;
   organization: string;
   achievements: string[];
+  /** Short stack chips shown under the role, e.g. ["Sigma", "KQL"]. */
+  tech?: string[];
+}
+
+export interface ExpertiseEvidence {
+  /** Where the proof for this domain lives. */
+  label: string;
+  href: string;
 }
 
 export interface ExpertiseEntry {
   title: string;
   description: string;
+  /**
+   * Optional link to the artefact that backs this domain. When present the card
+   * renders a "→ label" link; when absent the card is unchanged.
+   */
+  evidence?: ExpertiseEvidence;
 }
 
 export const experience: ExperienceEntry[] = [
@@ -29,6 +42,7 @@ export const experience: ExperienceEntry[] = [
       "Developed automated detection pipelines reducing mean detection time by 60%",
       "Engineered threat intelligence correlation engine integrating multiple OSINT feeds",
     ],
+    tech: ["Sigma", "KQL", "Python"],
   },
   {
     period: "2023 — 2024",
@@ -39,6 +53,7 @@ export const experience: ExperienceEntry[] = [
       "Discovered and validated privilege escalation vectors across Linux and Windows targets",
       "Built automated reconnaissance pipelines for large-scale enterprise assessments",
     ],
+    tech: ["Impacket", "BloodHound", "CVE"],
   },
   {
     period: "2022 — 2023",
@@ -49,6 +64,7 @@ export const experience: ExperienceEntry[] = [
       "Developed YARA rules and Sigma detection logic deployed across 500+ endpoints",
       "Led incident response engagements for complex multi-stage intrusions",
     ],
+    tech: ["YARA", "MITRE ATT&CK", "OSINT"],
   },
 ];
 
