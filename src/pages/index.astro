@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import FeaturedProjects from "../components/FeaturedProjects.astro";
+import ExperienceTimeline from "../components/ExperienceTimeline.astro";
 import ExpertiseGrid from "../components/ExpertiseGrid.astro";
 import ResearchHighlights from "../components/ResearchHighlights.astro";
 import LatestArticles from "../components/LatestArticles.astro";
 import ContactCTA from "../components/ContactCTA.astro";
-import { expertise, blogEnabled } from "../data/site";
+import { experience, expertise, blogEnabled } from "../data/site";
 ---
 
 <Base title="Home">
@@ -59,6 +60,7 @@ import { expertise, blogEnabled } from "../data/site";
   </section>
 
   <FeaturedProjects />
+  <ExperienceTimeline entries={experience} />
   <ExpertiseGrid entries={expertise} />
   <ResearchHighlights />
   {blogEnabled && <LatestArticles />}

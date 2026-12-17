@@ -55,18 +55,12 @@ Only two sections were approved for later merge into the main portfolio. Everyth
 else in the mockup (hero rewrite, selected work grid, start-here path, writing list,
 contact block) is **not** approved and should not be ported without a new decision.
 
-### §4 Experience — ready to merge
-- Component: `src/components/ExperienceTimeline.astro` (rewritten to the approved layout:
-  date column, role · organization, achievement lines, stack chips).
-- Data: `experience` in `src/data/site.ts`, now with an optional `tech: string[]` per role.
-- Status: **not rendered anywhere yet.** The live homepage does not include an Experience
-  section, so merging is one line in `src/pages/index.astro`:
-  ```astro
-  import ExperienceTimeline from "../components/ExperienceTimeline.astro";
-  ...
-  <ExperienceTimeline entries={experience} />
-  ```
-- Position: after `FeaturedProjects`, before `ExpertiseGrid`.
+### §4 Experience — merged ✅
+- Component: `src/components/ExperienceTimeline.astro` (approved layout: date column,
+  role · organization, achievement lines, stack chips).
+- Data: `experience` in `src/data/site.ts`, with `tech: string[]` per role.
+- Status: **mounted on the homepage**, after `FeaturedProjects` and before `ExpertiseGrid`
+  (`src/pages/index.astro`). The live homepage now renders the section.
 
 ### §5 Expertise — merge-ready, blocked on evidence
 - Component: `src/components/ExpertiseGrid.astro` (already live; extended with an optional
