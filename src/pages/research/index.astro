@@ -20,6 +20,11 @@ const upcoming = [
     description:
       "Static and dynamic breakdowns — loaders, payload deobfuscation, persistence, and C2 infrastructure mapping.",
   },
+  {
+    title: "LLM Engineering",
+    description:
+      "CrimsonVeil — applying large language models to security operations: log triage, IOC analysis, and agentic tooling.",
+  },
 ];
 ---
 
@@ -68,7 +73,7 @@ const upcoming = [
           </h2>
         </Reveal>
 
-        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {upcoming.map((item, i) => (
             <Reveal delay={i * 100}>
               <div class="terminal-card h-full">
